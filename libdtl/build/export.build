@@ -1,0 +1,6 @@
+$out_root/
+{
+  include dtl/
+}
+
+export $out_root/dtl/$import.target
