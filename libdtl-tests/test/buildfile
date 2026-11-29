@@ -1,6 +1,20 @@
 libs =
-#import libs += libhello%lib{hello}
+import libs += libdtl%lib{dtl}
+import libs += gtest%lib{gtest}
 
 exe{libdtl-tests}: {hxx ixx txx cxx}{**} $libs testscript
 
+# Expected results that the tests read relative to the working directory (see
+# testscript).
+#
+exe{libdtl-tests}: file{ses/** hunks/**}: include = adhoc
+
 cxx.poptions =+ "-I$out_root" "-I$src_root"
+
+# The tests use the POSIX strncasecmp() function which is not available with
+# MSVC. They also call getcwd() and fopen() which the MSVC runtime declares
+# deprecated.
+#
+if ($cxx.target.system == 'win32-msvc')
+  cxx.poptions += -Dstrncasecmp=_strnicmp \
+                  -D_CRT_NONSTDC_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS

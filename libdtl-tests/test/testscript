@@ -1,9 +1,10 @@
-: basics
+# The tests look up the expected results in the ses/ and hunks/ subdirectories
+# of the current working directory and write their own results next to them.
+# So copy (rather than link) the expected results to keep these writes in the
+# test working directory.
+#
+: upstream
 :
-$* 'World' >'Hello, World!'
-
-: missing-name
-:
-$* 2>>EOE != 0
-error: missing name
-EOE
+cp -r $src_base/ses ses;
+cp -r $src_base/hunks hunks;
+$* >!
