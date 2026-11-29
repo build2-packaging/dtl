@@ -1,0 +1,8 @@
+: 1
+name: libdtl
+version: 1.21.0
+type: lib,binless
+language: c++
+project: dtl
+summary: Sequence diff, LCS, and edit distance C++ library
+license: BSD-3-Clause
