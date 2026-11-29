@@ -18,3 +18,13 @@ cxx.poptions =+ "-I$out_root" "-I$src_root"
 if ($cxx.target.system == 'win32-msvc')
   cxx.poptions += -Dstrncasecmp=_strnicmp \
                   -D_CRT_NONSTDC_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS
+
+# The upstream tests have an unused function parameter.
+#
+switch $cxx.class
+{
+  case 'gcc'
+    cxx.coptions += -Wno-unused-parameter
+  case 'msvc'
+    cxx.coptions += /wd4100
+}
