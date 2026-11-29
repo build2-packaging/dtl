@@ -1,6 +1,6 @@
 : 1
 name: libdtl
-version: 1.21.0-a.0.z
+version: 1.21.0
 type: lib,binless
 language: c++
 project: dtl

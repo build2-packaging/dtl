@@ -1,6 +1,6 @@
 : 1
 name: libdtl-tests
-version: 1.21.0-a.0.z
+version: 1.21.0
 type: exe
 language: c++
 project: dtl
